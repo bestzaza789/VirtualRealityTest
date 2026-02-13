@@ -1,0 +1,68 @@
+### Global Variables
+@baseUrl = http://localhost:3000
+
+### 1. Health Check
+GET {{baseUrl}}/
+
+### 2. Get All Ads (Initial)
+GET {{baseUrl}}/api/ads
+
+### 3. Create a Sell Ad (Bob sells 0.5 BTC)
+POST {{baseUrl}}/api/ads
+Content-Type: application/json
+
+{
+    "userId": 2,
+    "currencyId": 1,
+    "type": "sell",
+    "price": 1000000,
+    "amount": 0.5
+}
+
+### 4. Create a Buy Ad (Alice buys 1.0 ETH)
+POST {{baseUrl}}/api/ads
+Content-Type: application/json
+
+{
+    "userId": 1,
+    "currencyId": 2,
+    "type": "buy",
+    "price": 50000,
+    "amount": 1.0
+}
+
+### 5. Get All Ads (After Creation)
+GET {{baseUrl}}/api/ads
+
+### 6. Internal Transfer (Alice sends 0.1 BTC to Bob)
+POST {{baseUrl}}/api/transfers/internal
+Content-Type: application/json
+
+{
+    "senderId": 1,
+    "receiverId": 2,
+    "currencyId": 1,
+    "amount": 0.1
+}
+
+### 7. Internal Transfer - Insufficient Balance (Failure Case)
+POST {{baseUrl}}/api/transfers/internal
+Content-Type: application/json
+
+{
+    "senderId": 2,
+    "receiverId": 1,
+    "currencyId": 1,
+    "amount": 1000.0
+}
+
+### 8. Internal Transfer - Negative Amount (Failure Case)
+POST {{baseUrl}}/api/transfers/internal
+Content-Type: application/json
+
+{
+    "senderId": 1,
+    "receiverId": 2,
+    "currencyId": 1,
+    "amount": -5
+}
